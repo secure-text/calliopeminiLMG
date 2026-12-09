@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0d">
+  <title>AI Gesture Controller</title>
+  <script>
+    function showPageError(message) {
+      const render = () => {
+        let box = document.getElementById('page-error');
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'page-error';
+          box.style.cssText = 'position:fixed;z-index:9999;left:16px;right:16px;top:16px;padding:14px 16px;background:#401d1d;color:#fff;border:1px solid #f07875;border-radius:8px;font:13px/1.5 system-ui;white-space:pre-wrap';
+          (document.body || document.documentElement).appendChild(box);
+        }
+        box.textContent = 'Website-Fehler: ' + message;
+      };
+      if (document.body) render(); else document.addEventListener('DOMContentLoaded', render, { once: true });
+    }
+    window.addEventListener('error', event => showPageError(event.message || 'JavaScript konnte nicht geladen werden.'));
+    window.addEventListener('unhandledrejection', event => showPageError(event.reason?.message || String(event.reason)));
+  </script>
+  <style>
+:root{color-scheme:dark;--bg:#0b0d0d;--panel:#111414;--panel2:#151918;--line:#232927;--muted:#78817c;--text:#eff4ef;--lime:#c8f169;--green:#9dc94b;--red:#f07875;--mono:'DM Mono',monospace;--sans:'Manrope',system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 49% -30%,#20251c 0,transparent 52%),var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}.shell{max-width:1440px;margin:auto;padding:0 56px}.topbar{height:82px;border-bottom:1px solid #222724;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;color:var(--text);text-decoration:none;font-size:12px;letter-spacing:.11em;font-weight:700}.brand b{color:#8e9990;font-weight:500}.brand-mark{color:var(--lime);font-size:23px}.top-status,.serial-pill,.eyebrow,.count-label,.live-tag,.camera-overlay-label,.camera-resolution,.readout-icon,.confidence small,.gesture-card-copy small,.gesture-result small,.serial-info,.last-command small,.text-button,footer{font-family:var(--mono)}.top-status{font-size:10px;letter-spacing:.08em;color:#aab2ac;display:flex;align-items:center;gap:9px}.online-dot,.live-tag span,.record-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px #c8f16966}.serial-pill{border:1px solid var(--line);border-radius:30px;padding:10px 13px;color:#89928c;font-size:9px;letter-spacing:.07em;display:flex;gap:8px;align-items:center}.tiny-dot{width:6px;height:6px;border-radius:50%;background:#68716b}.serial-pill.connected{border-color:#50632e;color:var(--lime)}.serial-pill.connected .tiny-dot{background:var(--lime)}main{padding-bottom:32px}.intro{display:flex;justify-content:space-between;align-items:flex-end;padding:48px 0 28px}.eyebrow{font-size:9px;color:#7f8982;letter-spacing:.14em;margin:0 0 10px}.eyebrow span{color:var(--lime);padding:0 6px}h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.055em;line-height:1.13;margin:0;font-weight:700}h1 em{font-style:normal;color:var(--lime)}.subhead{color:#929a94;font-size:13px;margin:12px 0 0}.privacy{display:flex;align-items:center;gap:11px;padding-bottom:5px}.privacy-icon{width:34px;height:34px;border:1px solid #35412a;border-radius:10px;display:grid;place-items:center;color:var(--lime)}.privacy b,.privacy small{display:block}.privacy b{font-size:11px}.privacy small{font-size:10px;color:var(--muted);margin-top:3px}.dashboard{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(330px,.82fr);gap:16px}.panel{background:linear-gradient(145deg,#131716,#101313);border:1px solid var(--line);border-radius:13px;padding:20px}.panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel-heading h2{font-size:16px;letter-spacing:-.03em;margin:0}.panel-heading .eyebrow{margin-bottom:5px}.live-tag{display:flex;gap:8px;align-items:center;padding:7px 9px;border:1px solid #2a302c;border-radius:4px;font-size:9px;color:#a7afa9;letter-spacing:.06em}.live-tag span{width:6px;height:6px}.live-tag.active{color:var(--lime);border-color:#46572c}.camera-stage{height:clamp(280px,35vw,420px);background:#090b0b;border:1px solid #242927;border-radius:8px;position:relative;overflow:hidden;display:grid;place-items:center}.camera-stage video,.camera-stage canvas{position:absolute;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.camera-stage video{display:none}.camera-stage.active video{display:block}.camera-stage canvas{z-index:2;pointer-events:none}.camera-placeholder{z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px}.camera-placeholder[hidden]{display:none}.camera-icon{font-size:30px;color:var(--lime);border:1px solid #353d30;background:#131812;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px}.camera-placeholder strong{font-size:15px}.camera-placeholder>span{font-size:11px;color:#818a84;max-width:270px;line-height:1.6;margin:7px 0 16px}.button{border:0;border-radius:6px;padding:12px 15px;font-family:var(--sans);font-weight:700;font-size:11px;cursor:pointer;transition:transform .15s,background .15s}.button:hover{transform:translateY(-1px)}.button span{font-size:15px;margin-left:12px}.primary{background:var(--lime);color:#161b11}.camera-overlay-label,.camera-resolution{position:absolute;z-index:3;bottom:13px;background:#090b0bcc;border:1px solid #343a36;border-radius:4px;padding:7px 9px;font-size:8px;letter-spacing:.08em;color:#d0d7d0}.camera-overlay-label{left:13px;display:flex;gap:7px;align-items:center}.record-dot{width:5px;height:5px}.camera-resolution{right:13px;color:#8f9991}.camera-footer{display:flex;align-items:center;justify-content:space-between;padding-top:17px}.detection-readout{display:flex;align-items:center;gap:11px}.readout-icon{width:37px;height:37px;border:1px solid #343d2d;border-radius:9px;color:var(--lime);display:grid;place-items:center;font-size:20px}.detection-readout small,.confidence small{font-family:var(--mono);font-size:8px;color:#78817b;letter-spacing:.08em;display:block;margin-bottom:5px}.detection-readout strong{font-size:12px}.confidence{width:130px}.confidence>div:first-child{display:flex;align-items:center;justify-content:space-between}.confidence strong{font-family:var(--mono);font-size:10px}.meter{height:3px;background:#292f2b;border-radius:3px;overflow:hidden}.meter i{height:100%;width:0;display:block;background:var(--lime);transition:width .2s}.side-column{display:flex;flex-direction:column;gap:16px}.compact{margin-bottom:14px}.count-label{font-size:8px;color:#89928b;letter-spacing:.07em}.gesture-list{display:flex;flex-direction:column;gap:8px}.gesture-card{display:flex;align-items:center;padding:10px;border:1px solid #252b27;background:#111514;border-radius:7px;min-height:60px;transition:border-color .15s,background .15s}.gesture-card.active{border-color:#788e48;background:#1a2015;box-shadow:inset 0 0 0 1px #c8f16912}.gesture-emoji{font-size:21px;width:40px}.gesture-card-copy{flex:1}.gesture-card-copy strong{font-size:11px;display:block}.gesture-card-copy small{color:#727d75;font-size:8px;letter-spacing:.08em;display:block;margin-top:3px}.gesture-result{color:var(--lime);font-size:21px;display:flex;align-items:center;gap:5px}.gesture-result small{font-size:8px;color:#9da69f}.gesture-result.cross{color:var(--red)}.gesture-result.smile{color:#c6d97c}.usb-icon{color:var(--lime);font-size:21px}.serial-description{color:#8b958e;font-size:10px;line-height:1.65;margin:-4px 0 15px}.connect-button{width:100%;background:#20261b;color:var(--lime);border:1px solid #485832;text-align:left}.connect-button span{float:right}.connect-button.connected{background:#1b2818;border-color:#587338}.serial-info{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:9px;color:#a9b0aa}.serial-info>span:first-child{display:flex;align-items:center;gap:7px}.status-dot{width:6px;height:6px;background:#68716b;border-radius:50%}.status-dot.connected{background:var(--lime);box-shadow:0 0 9px #c8f16966}.serial-info>span:last-child{color:#748078}.last-command{border-top:1px solid #242a26;margin-top:14px;padding-top:12px}.last-command strong{display:block;font-size:10px;font-weight:500;color:#aeb8af;margin-top:5px}.log-panel{margin-top:16px;padding-bottom:13px}.text-button{background:none;border:0;color:#7f8a82;font-size:8px;letter-spacing:.08em;cursor:pointer}.text-button span{color:var(--lime);margin-left:5px}.log-list{max-height:150px;overflow:auto}.log-row{display:grid;grid-template-columns:74px 1fr auto;align-items:center;gap:12px;padding:10px 3px;border-top:1px solid #202623;font-size:10px}.log-time{font-family:var(--mono);color:#727d75;font-size:9px}.log-message{color:#c5cdc6}.log-message b{color:var(--lime);font-weight:600}.log-kind{font-family:var(--mono);font-size:8px;color:#839080;letter-spacing:.05em}.empty-log{font-size:10px;color:#727d75;padding:10px 3px 4px}.camera-error,.serial-error{color:#f18a83;font-size:10px;line-height:1.5;margin:12px 0 0}footer{display:flex;justify-content:space-between;padding:18px 2px;color:#626d65;font-size:8px;letter-spacing:.08em}footer i{font-style:normal;color:var(--lime);padding:0 4px}button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+@media(max-width:900px){.shell{padding:0 28px}.dashboard{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr}.camera-stage{height:420px}}@media(max-width:620px){.shell{padding:0 16px}.topbar{height:66px}.brand{font-size:9px;gap:7px}.brand-mark{font-size:18px}.top-status{display:none}.serial-pill{font-size:8px;padding:8px}.intro{padding:34px 0 20px;align-items:flex-start;gap:16px;flex-direction:column}.subhead{font-size:11px;line-height:1.6}.privacy{padding:0}.dashboard{gap:12px}.panel{padding:15px}.side-column{display:flex;gap:12px}.camera-stage{height:300px}.camera-footer{align-items:flex-start;gap:12px}.confidence{width:95px}.log-row{grid-template-columns:58px 1fr;gap:8px}.log-kind{display:none}footer{font-size:7px}.panel-heading h2{font-size:14px}}
+
+  </style>
+  <script type="module">
+// Landmark based pose classifier: normalized coordinates make thresholds independent of image size.
+const TIPS = [4, 8, 12, 16, 20], PIPS = [3, 6, 10, 14, 18];
+const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+function fingerExtended(lm, finger) {
+  if (finger === 0) {
+    const wrist=lm[0], tip=lm[TIPS[0]], ip=lm[3], mcp=lm[2];
+    return dist(tip,lm[5]) > dist(ip,lm[5])*1.15 && dist(tip,wrist)>dist(mcp,wrist)*1.12;
+  }
+  const tip=lm[TIPS[finger]], pip=lm[PIPS[finger]], mcp=lm[finger===1?5:finger===2?9:finger===3?13:17];
+  return dist(tip,lm[0]) > dist(pip,lm[0])*1.12 && dist(tip,mcp)>dist(pip,mcp)*1.12;
+}
+function directionScore(lm, sign) {
+  const v=lm[4].y-lm[2].y;
+  return Math.max(0,Math.min(1,0.5+(sign*v/Math.max(0.035,dist(lm[4],lm[2])))*0.5));
+}
+function classifyGesture(lm) {
+  if (!lm || lm.length < 21) return null;
+  const ext=[0,1,2,3,4].map(f=>fingerExtended(lm,f));
+  const thumbUp=ext[0]&&!ext[1]&&!ext[2]&&!ext[3]&&!ext[4];
+  const thumbDown=ext[0]&&!ext[1]&&!ext[2]&&!ext[3]&&!ext[4];
+  if (thumbUp || thumbDown) {
+    const up=lm[4].y < lm[2].y - .045, down=lm[4].y > lm[2].y + .045;
+    if(up) return {id:'THUMBS_UP', confidence:Math.min(.99,.74+directionScore(lm,1)*.23)};
+    if(down) return {id:'THUMBS_DOWN', confidence:Math.min(.99,.74+directionScore(lm,-1)*.23)};
+  }
+  if(ext[1]&&ext[2]&&!ext[3]&&!ext[4]) {
+    const spread=dist(lm[8],lm[12]), palm=dist(lm[5],lm[17]);
+    const separation=Math.min(1,spread/Math.max(.01,palm*.42));
+    if(separation>.65) return {id:'PEACE',confidence:Math.min(.98,.72+separation*.24)};
+  }
+  return null;
+}
+
+const COMMANDS = Object.freeze({ THUMBS_UP:'THUMBS_UP', THUMBS_DOWN:'THUMBS_DOWN', PEACE:'PEACE' });
+export class CalliopeSerial {
+  constructor(onState, onError) { this.port=null; this.writer=null; this.onState=onState; this.onError=onError; this.encoder=new TextEncoder(); }
+  get supported(){ return 'serial' in navigator; }
+  async connect(){
+    if(!this.supported) throw new Error('Web Serial wird in diesem Browser nicht unterstützt. Bitte Chrome oder Edge auf einem HTTPS-Auftritt oder localhost verwenden.');
+    this.port=await navigator.serial.requestPort();
+    await this.port.open({baudRate:115200});
+    this.writer=this.port.writable.getWriter();
+    this.port.addEventListener('disconnect',()=>this.#lost());
+    this.onState(true);
+  }
+  async send(gesture){
+    const command=COMMANDS[gesture]; if(!command) throw new Error('Unbekannter Gestenbefehl.');
+    if(!this.writer) throw new Error('Kein Calliope verbunden.');
+    await this.writer.write(this.encoder.encode(command+'\n'));
+  }
+  async disconnect(){ try{if(this.writer){this.writer.releaseLock();this.writer=null;}if(this.port)await this.port.close();}catch(e){this.onError(e);}finally{this.port=null;this.onState(false);} }
+  #lost(){if(this.writer){try{this.writer.releaseLock();}catch{}}this.writer=null;this.port=null;this.onState(false);this.onError(new Error('USB-Verbindung unterbrochen.'))}
+}
+
+const $=id=>document.getElementById(id), video=$('video'), canvas=$('overlay'), ctx=canvas.getContext('2d');
+const labels={THUMBS_UP:{name:'Daumen hoch',icon:'👍',action:'CHECK'},THUMBS_DOWN:{name:'Daumen runter',icon:'👎',action:'CROSS'},PEACE:{name:'Peace-Zeichen',icon:'✌️',action:'SMILE'}};
+let landmarker=null,stream=null,running=false,lastVideoTime=-1,candidate=null,candidateSince=0,lastSentAt=0,lockedUntil=0,serialBusy=false,firedForCandidate=false;
+const serial=new CalliopeSerial(connected=>{ $('serial-state').textContent=connected?'Verbunden':'Nicht verbunden';$('serial-dot').classList.toggle('connected',connected);$('connect-serial').classList.toggle('connected',connected);$('connect-serial').innerHTML=connected?'Calliope verbunden <span>✓</span>':'Calliope verbinden <span>↗</span>';$('header-serial').classList.toggle('connected',connected);$('header-serial-text').textContent=connected?'CALLIOPE VERBUNDEN':'CALLIOPE GETRENNT';},e=>showError('serial-error',e.message));
+function showError(id,msg){const el=$(id);el.textContent=msg;el.hidden=false;}
+function log(message,kind='INFO'){const list=$('event-log');list.querySelector('.empty-log')?.remove();const row=document.createElement('div');row.className='log-row';const time=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());row.innerHTML=`<span class="log-time">${time}</span><span class="log-message"></span><span class="log-kind">${kind}</span>`;row.children[1].textContent=message;list.prepend(row);while(list.children.length>24)list.lastElementChild.remove();}
+function setGesture(result){$('gesture-name').textContent=result?labels[result.id].name:'Keine Geste erkannt';$('gesture-glyph').textContent=result?labels[result.id].icon:'◎';$('confidence-value').textContent=result?`${Math.round(result.confidence*100)}%`:'—';$('confidence-meter').style.width=result?`${Math.round(result.confidence*100)}%`:'0%';document.querySelectorAll('.gesture-card').forEach(card=>card.classList.toggle('active',!!result&&card.dataset.gesture===result.id));}
+function drawLandmarks(hand){ctx.clearRect(0,0,canvas.width,canvas.height);if(!hand)return;ctx.lineWidth=Math.max(2,canvas.width/400);ctx.strokeStyle='#c8f169';ctx.fillStyle='#f0ffd0';const links=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];for(const [a,b] of links){ctx.beginPath();ctx.moveTo(hand[a].x*canvas.width,hand[a].y*canvas.height);ctx.lineTo(hand[b].x*canvas.width,hand[b].y*canvas.height);ctx.stroke()}for(const p of hand){ctx.beginPath();ctx.arc(p.x*canvas.width,p.y*canvas.height,Math.max(2,canvas.width/240),0,Math.PI*2);ctx.fill()}}
+async function setupModel(){const {FilesetResolver,HandLandmarker}=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/+esm');const vision=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm');const options={runningMode:'VIDEO',numHands:1,minHandDetectionConfidence:.55,minHandPresenceConfidence:.55,minTrackingConfidence:.5};const asset='https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';try{return await HandLandmarker.createFromOptions(vision,{...options,baseOptions:{modelAssetPath:asset,delegate:'GPU'}})}catch{return HandLandmarker.createFromOptions(vision,{...options,baseOptions:{modelAssetPath:asset,delegate:'CPU'}})}}
+async function startCamera(){ $('camera-error').hidden=true;$('start-camera').disabled=true;$('start-camera').textContent='Modell wird geladen …';try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Kamerazugriff braucht HTTPS oder localhost und einen aktuellen Browser.');landmarker=landmarker||await setupModel();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});video.srcObject=stream;await video.play();canvas.width=video.videoWidth;canvas.height=video.videoHeight;$('camera-resolution').textContent=`${video.videoWidth} × ${video.videoHeight}`;$('camera-stage').classList.add('active');$('camera-placeholder').hidden=true;$('camera-tag').classList.add('active');$('camera-tag').innerHTML='<span></span> LIVE';$('vision-label').textContent='VISION ACTIVE';$('start-camera').disabled=false;running=true;lastVideoTime=-1;requestAnimationFrame(loop);log('Kamera und Handerkennung gestartet','SYSTEM');}catch(e){stopCamera();showError('camera-error',e.message||'Kamera oder KI-Modell konnte nicht gestartet werden.');$('start-camera').disabled=false;$('start-camera').innerHTML='Erneut versuchen <span>↗</span>';}}
+function stopCamera(){running=false;candidate=null;firedForCandidate=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}video.srcObject=null;ctx.clearRect(0,0,canvas.width,canvas.height);$('camera-stage').classList.remove('active');$('camera-placeholder').hidden=false;$('camera-tag').classList.remove('active');$('camera-tag').innerHTML='<span></span> BEREIT';$('vision-label').textContent='VISION STANDBY';setGesture(null)}
+async function loop(now){if(!running)return;if(video.readyState>=2&&video.currentTime!==lastVideoTime){lastVideoTime=video.currentTime;try{const result=landmarker.detectForVideo(video,now);const hand=result.landmarks?.[0];drawLandmarks(hand);const pose=classifyGesture(hand);if(pose){if(candidate===pose.id){if(now-candidateSince>=500&&!firedForCandidate){firedForCandidate=true;await acceptGesture(pose,now)}else setGesture(pose)}else{candidate=pose.id;candidateSince=now;firedForCandidate=false;setGesture(pose)}}else{candidate=null;firedForCandidate=false;setGesture(null)}}catch(e){showError('camera-error',`Erkennung fehlgeschlagen: ${e.message}`)}}requestAnimationFrame(loop)}
+async function acceptGesture(pose,now){setGesture(pose);if(now<lockedUntil||now-lastSentAt<1000)return;lockedUntil=now+1000;lastSentAt=now;const item=labels[pose.id];log(`${item.name} erkannt (${Math.round(pose.confidence*100)}%)`,'GESTURE');if(!serial.writer){$('last-command').textContent=`${pose.id} · nicht gesendet`;return}if(serialBusy)return;serialBusy=true;try{await serial.send(pose.id);$('last-command').textContent=`${pose.id} → ${item.action} · gesendet`;log(`${item.action} an Calliope gesendet`,'USB TX')}catch(e){$('last-command').textContent=`${pose.id} · Übertragung fehlgeschlagen`;showError('serial-error',e.message);log(`Senden fehlgeschlagen: ${e.message}`,'USB ERROR')}finally{serialBusy=false}}
+$('start-camera').addEventListener('click',startCamera);$('connect-serial').addEventListener('click',async()=>{ $('serial-error').hidden=true;try{if(serial.writer){await serial.disconnect();return}await serial.connect();$('last-command').textContent='Noch kein Befehl gesendet';log('Calliope mini über USB verbunden','USB')}catch(e){showError('serial-error',e.message);log(`USB-Verbindung fehlgeschlagen: ${e.message}`,'USB ERROR')}});$('clear-log').addEventListener('click',()=>{$('event-log').innerHTML='<div class="empty-log">Protokoll geleert.</div>'});window.addEventListener('pagehide',()=>{running=false;stream?.getTracks().forEach(t=>t.stop())});document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stopCamera();log('Kamera beim Verlassen des Tabs gestoppt','SYSTEM')}});
+
+</script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="AI Gesture Controller Startseite"><span class="brand-mark">✳</span><span>AI GESTURE <b>CONTROLLER</b></span></a>
+      <div class="top-status"><span class="online-dot"></span><span>AI SYSTEM ONLINE</span></div>
+      <div class="serial-pill" id="header-serial"><span class="tiny-dot"></span><span id="header-serial-text">CALLIOPE GETRENNT</span></div>
+    </header>
+
+    <main>
+      <section class="intro"><div><p class="eyebrow">GESTURE INTERFACE <span> / </span> LOCAL VISION</p><h1>Deine Hand. <em>Dein Kommando.</em></h1><p class="subhead">Erkenne Gesten in Echtzeit und steuere deinen Calliope mini direkt per USB.</p></div><div class="privacy"><span class="privacy-icon">◉</span><span><b>Privat & lokal</b><small>Video bleibt auf diesem Gerät</small></span></div></section>
+
+      <section class="dashboard">
+        <article class="panel camera-panel">
+          <div class="panel-heading"><div><p class="eyebrow">01 / LIVE INPUT</p><h2>Kamera</h2></div><div class="live-tag" id="camera-tag"><span></span> BEREIT</div></div>
+          <div class="camera-stage" id="camera-stage"><video id="video" playsinline muted></video><canvas id="overlay"></canvas><div class="camera-placeholder" id="camera-placeholder"><div class="camera-icon">⌁</div><strong>Dein Sichtfeld wartet</strong><span>Starte die Kamera, um die Gestenerkennung zu aktivieren.</span><button class="button primary" id="start-camera">Kamera starten <span>↗</span></button></div><div class="camera-overlay-label"><span class="record-dot"></span><span id="vision-label">VISION STANDBY</span></div><div class="camera-resolution" id="camera-resolution">— × —</div></div>
+          <div class="camera-footer"><div class="detection-readout"><span class="readout-icon" id="gesture-glyph">◎</span><div><small>ERKANNTE GESTE</small><strong id="gesture-name">Keine Geste erkannt</strong></div></div><div class="confidence"><div><small>KONFIDENZ</small><strong id="confidence-value">—</strong></div><div class="meter"><i id="confidence-meter"></i></div></div></div>
+          <p class="camera-error" id="camera-error" role="status" hidden></p>
+        </article>
+
+        <aside class="side-column">
+          <article class="panel gesture-panel"><div class="panel-heading compact"><div><p class="eyebrow">02 / GESTURE MAP</p><h2>Aktionen</h2></div><span class="count-label">03 GESTEN</span></div>
+            <div class="gesture-list">
+              <div class="gesture-card" data-gesture="THUMBS_UP"><div class="gesture-emoji">👍</div><div class="gesture-card-copy"><strong>Daumen hoch</strong><small>THUMBS UP</small></div><span class="gesture-result">✓ <small>CHECK</small></span></div>
+              <div class="gesture-card" data-gesture="THUMBS_DOWN"><div class="gesture-emoji">👎</div><div class="gesture-card-copy"><strong>Daumen runter</strong><small>THUMBS DOWN</small></div><span class="gesture-result cross">× <small>CROSS</small></span></div>
+              <div class="gesture-card" data-gesture="PEACE"><div class="gesture-emoji">✌️</div><div class="gesture-card-copy"><strong>Peace-Zeichen</strong><small>PEACE</small></div><span class="gesture-result smile">☺ <small>SMILE</small></span></div>
+            </div>
+          </article>
+          <article class="panel serial-panel"><div class="panel-heading compact"><div><p class="eyebrow">03 / HARDWARE LINK</p><h2>Calliope mini</h2></div><span class="usb-icon">⌁</span></div><p class="serial-description">Verbinde dein Board über USB, um Gesten direkt an die LED-Matrix zu senden.</p><button class="button connect-button" id="connect-serial">Calliope verbinden <span>↗</span></button><div class="serial-info"><span><i class="status-dot" id="serial-dot"></i><span id="serial-state">Nicht verbunden</span></span><span id="serial-baud">USB · 115200</span></div><div class="last-command"><small>LETZTER BEFEHL</small><strong id="last-command">Noch kein Befehl gesendet</strong></div><p class="serial-error" id="serial-error" role="status" hidden></p></article>
+        </aside>
+      </section>
+
+      <section class="panel log-panel"><div class="panel-heading compact"><div><p class="eyebrow">04 / EVENT STREAM</p><h2>Ereignisprotokoll</h2></div><button class="text-button" id="clear-log">LEEREN <span>↗</span></button></div><div class="log-list" id="event-log" aria-live="polite"><div class="empty-log">Noch keine Ereignisse. Starte die Kamera, um loszulegen.</div></div></section>
+      <footer><span>AI GESTURE CONTROLLER <i>·</i> ON-DEVICE VISION</span><span>MEDIAPIPE <i>×</i> WEB SERIAL</span></footer>
+    </main>
+  </div>
+</body>
+</html>
